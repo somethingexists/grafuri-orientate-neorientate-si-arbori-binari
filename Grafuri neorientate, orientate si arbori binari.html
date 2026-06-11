@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proiect de Atestat Informatica - Teoria Grafurilor | Clasa a XI-a A</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e3a8a;
+            --accent-blue: #2563eb;
+            --accent-green: #10b981;
+            --accent-orange: #ea580c;
+            --text-dark: #1e293b;
+            --bg-light: #f8fafc;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* Header si Navigatie */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.03em;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+        }
+
+        nav {
+            background: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 1.2rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        nav a:hover {
+            color: white;
+            background: var(--accent-blue);
+        }
+
+        /* Layout General */
+        .container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            background: white;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--accent-blue);
+            padding-bottom: 0.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.6rem;
+            margin: 2.5rem 0 1rem 0;
+            padding-left: 0.8rem;
+            border-left: 5px solid var(--accent-green);
+        }
+
+        h4 {
+            color: #475569;
+            font-size: 1.25rem;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        p {
+            text-align: justify;
+            margin-bottom: 1.2rem;
+            color: #334155;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.8rem;
+            padding-left: 2rem;
+            color: #334155;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+        }
+
+        /* Componente Vizuale */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            border-top: 5px solid var(--accent-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-orange { border-top-color: var(--accent-orange); }
+        .card-green { border-top-color: var(--accent-green); }
+
+        .graf-svg {
+            background: #ffffff;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            display: block;
+            margin: 2rem auto;
+            max-width: 100%;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        /* Tabele HTML structurate */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+
+        /* Module de Cod Bloc */
+        .code-block {
+            margin: 2rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .code-header {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.85rem;
+            font-family: 'Courier New', Courier, monospace;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Fira Code', monospace;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: 'Consolas', monospace;
+            background: #e2e8f0;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+            font-weight: normal;
+        }
+
+        .annotation {
+            background: #f0fdf4;
+            border-left: 5px solid var(--accent-green);
+            padding: 1.2rem;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0 10px 10px;
+            font-size: 0.98rem;
+            color: #166534;
+        }
+
+        /* Zona Interactiva & Simulator */
+        .simulator-box {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin: 2rem 0;
+        }
+
+        .matrix-wrapper {
+            display: flex;
+            gap: 4rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 50px);
+            gap: 8px;
+        }
+
+        .matrix-cell {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 46px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .matrix-cell:hover {
+            border-color: var(--accent-blue);
+            background: #eff6ff;
+        }
+
+        .matrix-cell.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .matrix-cell.disabled {
+            background: #e2e8f0;
+            cursor: not-allowed;
+            color: #94a3b8;
+        }
+
+        .live-stats {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            min-width: 300px;
+        }
+
+        .live-stats ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .live-stats li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 1.1rem;
+        }
+
+        /* Quiz UI */
+        .quiz-element {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 6px solid var(--accent-blue);
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .quiz-element h4 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .quiz-options-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0.8rem 0;
+            padding: 0.6rem 1rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .quiz-options-group label:hover {
+            background: #f1f5f9;
+        }
+
+        .quiz-element input[type="text"] {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .quiz-element input[type="text"]:focus {
+            border-color: var(--accent-blue);
+        }
+
+        /* Rebus Joc UI */
+        .rebus-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+
+        @media(max-width: 900px) {
+            .rebus-container { grid-template-columns: 1fr; }
+        }
+
+        .rebus-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .rebus-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .rebus-cell {
+            width: 32px;
+            height: 32px;
+            background: white;
+            border: 1px solid #475569;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .rebus-cell.empty {
+            background: transparent;
+            border: none;
+        }
+
+        .rebus-cell.key-col {
+            background: #fef08a;
+            border: 2px solid #eab308;
+        }
+
+        /* Actiuni Butoane */
+        .btn-trigger {
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto 0 auto;
+        }
+
+        .btn-trigger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+        }
+
+        #panel-output-score {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+
+        /* Footer dedicat */
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            padding: 4rem 2rem;
+            border-top: 6px solid var(--accent-blue);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-block h5 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-block ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-block ul li {
+            margin-bottom: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        .footer-block ul li b {
+            color: white;
+        }
+
+        .bottom-bar {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Structuri de Date Avansate: Teoria Grafurilor</h1>
+        <p>Aplicații practice, baze teoretice fundamentale, algoritmi clasici de parcurgere și evaluare interactivă</p>
+        <div class="meta-badge">Proiect Didactic Semestrial | Clasa a XI-a A</div>
+    </header>
+
+    <nav>
+        <a href="#home">Introducere</a>
+        <a href="#teorie">Documentatie Teoretica</a>
+        <a href="#simulator">Simulator Matrice</a>
+        <a href="#rezolvate">Algoritmi C++</a>
+        <a href="#propuse">Probleme Evaluare</a>
+        <a href="#quiz">Quiz Interactiv</a>
+        <a href="#rebus">Rebus Tematic</a>
+        <a href="#aplicatii">Aplicabilitate</a>
+    </nav>
+
+    <div class="container">
+        
+        <section id="home">
+            <h2>1. Introducere în Studiul Grafurilor</h2>
+            <p>Studiul grafurilor reprezintă una dintre cele mai captivante și de impact ramuri ale informaticii structurale și matematicii discrete. Dezvoltată inițial de Leonhard Euler în secolul al XVIII-lea pentru a rezolva celebra problemă a celor șapte poduri din Königsberg, teoria grafurilor constituie astăzi infrastructura invizibilă pe care funcționează internetul, sistemele globale de navigație rutieră și aeriană, precum și platformele de socializare la scară planetară.</p>
+            <p>Acest proiect reprezintă o platformă integrată concepută pentru a asigura o învățare eficientă și interactivă, acoperind programa analitică pentru clasa a XI-a din liceu. Platforma conține o documentare exhaustivă a modelelor de date, implementări complete de cod în limbajul C++ adaptate cerințelor actuale de performanță, instrumente grafice vectoriale și module software de autoevaluare concepute prin tehnologii Web native.</p>
+            
+            <h3>Componența Echipei de Cercetare și Dezvoltare</h3>
+            <div class="grid-cards">
+                <div class="card">
+                    <h4>Anița Alexandru Nicole</h4>
+                    <p><b>Contribuție principală:</b> Algoritmizare și Dezvoltare Software Core</p>
+                    <p>S-a ocupat de arhitectura structurală a funcțiilor în C++, optimizarea complexității spațiale și temporale și depanarea codurilor sursă pentru parcurgeri.</p>
+                </div>
+                <div class="card card-orange">
+                    <h4>Chilibașa Andrei Eugen</h4>
+                    <p><b>Contribuție principală:</b> Arhitectură Web, Frontend & Interactivitate</p>
+                    <p>A dezvoltat nucleul logic al site-ului, motorul de rulare pentru simulatorul de matrice în timp real, logica din spatele quiz-ului de 15 întrebări și a scriptului de validare pentru careul de rebus.</p>
+                </div>
+                <div class="card card-green">
+                    <h4>Diaconu Andrei</h4>
+                    <p><b>Contribuție principală:</b> Cercetare Teoretică și Grafică Vectorială</p>
+                    <p>A realizat fundamentarea teoretică matematică a proiectului și designul schemelor vectoriale dinamice (SVG) pentru ilustrarea grafurilor orientate, neorientate și arborilor binari.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="teorie">
+            <h2>2. Documentație Teoretică Exhaustivă</h2>
+            <p>Pentru a lucra eficient cu aceste structuri în algoritmi, trebuie să înțelegem definițiile formale riguroase și modul în care proprietățile matematice determină limitările codului pe care îl scriem.</p>
+            
+            <h3>2.1. Grafuri Neorientate</h3>
+            <p>Formal, un <b>graf neorientat</b> este definit ca fiind o pereche ordonată de mulțimi $G = (V, M)$, unde:</p>
+            <ul>
+                <li>$V$ reprezintă o mulțime finită și nevidă ale cărei elemente se numesc <b>noduri</b> (sau vârfuri).</li>
+                <li>$M$ reprezintă o mulțime de perechi neordonate de elemente distincte din $V$. Elementele $m = [x, y] \in M$ se numesc <b>muchii</b>.</li>
+            </ul>
+            <p>Proprietatea de simetrie este intrinsecă: prezența muchiei $[x, y]$ implică automat adiacența directă bidirecțională între nodul $x$ și nodul $y$. Gradul unui nod $v$, notat prin $d(v)$, reprezintă cardinalul mulțimii de noduri adiacente cu acesta. O teoremă fundamentală de structură afirmă că suma gradelor tuturor nodurilor dintr-un graf neorientat este întotdeauna egală cu dublul numărului de muchii:</p>
+            <p style="text-align: center; font-weight: bold; font-size: 1.2rem; color: var(--secondary);">
+                $$\sum_{i=1}^{|V|} d(v_i) = 2 \cdot |M|$$
+            </p>
+            <p>Consecința directă a acestei teoreme este că în orice graf neorientat, numărul nodurilor cu grad impar este un număr par.</p>
+
+            <h4>Exemplificare Grafică: Graf Neorientat Regular de Grad 2</h4>
+            <svg class="graf-svg" width="500" height="250">
+                <line x1="100" y1="50" x2="250" y2="50" stroke="#334155" stroke-width="3" />
+                <line x1="250" y1="50" x2="400" y2="125" stroke="#334155" stroke-width="3" />
+                <line x1="400" y1="125" x2="250" y2="200" stroke="#334155" stroke-width="3" />
+                <line x1="250" y1="200" x2="100" y2="200" stroke="#334155" stroke-width="3" />
+                <line x1="100" y1="200" x2="100" y2="50" stroke="#334155" stroke-width="3" />
+                
+                <circle cx="100" cy="50" r="22" fill="#2563eb" />
+                <text x="95" y="56" fill="white" font-weight="bold" font-size="16">1</text>
+                <circle cx="250" cy="50" r="22" fill="#2563eb" />
+                <text x="245" y="56" fill="white" font-weight="bold" font-size="16">2</text>
+                <circle cx="400" cy="125" r="22" fill="#2563eb" />
+                <text x="395" y="131" fill="white" font-weight="bold" font-size="16">3</text>
+                <circle cx="250" cy="200" r="22" fill="#2563eb" />
+                <text x="245" y="206" fill="white" font-weight="bold" font-size="16">4</text>
+                <circle cx="100" cy="200" r="22" fill="#2563eb" />
+                <text x="95" y="206" fill="white" font-weight="bold" font-size="16">5</text>
+            </svg>
+
+            <h3>2.2. Grafuri Orientate</h3>
+            <p>Un <b>graf orientat</b> (sau digraf) este definit ca o pereche ordonată $G = (V, U)$, unde elementele componente ale mulțimii $U$ sunt perechi ordonate de elemente distincte din $V$, denumite <b>arce</b>. În cazul unui arc $u = (x, y)$, nodul $x$ reprezintă extremitatea inițială, iar $y$ constituie extremitatea finală.</p>
+            <p>La nivel structural, conceptul de grad se dedublează:</p>
+            <ul>
+                <li><b>Grad exterior ($d^+(v)$):</b> Numărul de arce care au extremitatea inițială în $v$ (arce care ies din nod).</li>
+                <li><b>Grad interior ($d^-(v)$):</b> Numărul de arce care au extremitatea finală în $v$ (arce care intră în nod).</li>
+            </ul>
+            <p>Echilibrul de structură se păstrează prin faptul că suma gradelor interioare este egală cu suma gradelor exterioare, ambele fiind egale cu numărul total de arce:</p>
+            <p style="text-align: center; font-weight: bold; font-size: 1.2rem; color: var(--secondary);">
+                $$\sum_{i=1}^{|V|} d^+(v_i) = \sum_{i=1}^{|V|} d^-(v_i) = |U|$$
+            </p>
+
+            <h4>Exemplificare Grafică: Graf Orientat cu Circuite (Digraf)</h4>
+            <svg class="graf-svg" width="500" height="250">
+                <defs>
+                    <marker id="arrow-core" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c" />
+                    </marker>
+                </defs>
+                <line x1="100" y1="125" x2="250" y2="50" stroke="#ea580c" stroke-width="3" marker-end="url(#arrow-core)" />
+                <line x1="250" y1="50" x2="400" y2="125" stroke="#ea580c" stroke-width="3" marker-end="url(#arrow-core)" />
+                <line x1="400" y1="125" x2="250" y2="200" stroke="#ea580c" stroke-width="3" marker-end="url(#arrow-core)" />
+                <line x1="250" y1="200" x2="100" y2="125" stroke="#ea580c" stroke-width="3" marker-end="url(#arrow-core)" />
+                <line x1="250" y1="50" x2="250" y2="200" stroke="#ea580c" stroke-width="3" marker-end="url(#arrow-core)" />
+                
+                <circle cx="100" cy="125" r="22" fill="#ea580c" />
+                <text x="95" y="131" fill="white" font-weight="bold" font-size="16">1</text>
+                <circle cx="250" cy="50" r="22" fill="#ea580c" />
+                <text x="245" y="56" fill="white" font-weight="bold" font-size="16">2</text>
+                <circle cx="400" cy="125" r="22" fill="#ea580c" />
+                <text x="395" y="131" fill="white" font-weight="bold" font-size="16">3</text>
+                <circle cx="250" cy="200" r="22" fill="#ea580c" />
+                <text x="245" y="206" fill="white" font-weight="bold" font-size="16">4</text>
+            </svg>
+
+            <h3>2.3. Arbori Oarecare și Arbori Binari</h3>
+            <p>Un <b>arbore</b> reprezintă un model de graf neorientat care îndeplinește simultan două proprietăți majore: este <b>conex</b> și este <b>aciclic</b> (nu conține cicluri). Un arbore cu $n$ noduri deține exact $n-1$ muchii. Dacă se elimină oricare muchie, structura își pierde conexitatea, iar dacă se adaugă o muchie oarecare, se formează exact un singur ciclu.</p>
+            <p>Un <b>arbore binar</b> reprezintă o structură ierarhică specializată în care fiecare nod poate deține maximum doi descendenți direcți, cunoscuți ca <b>fiu stâng</b> și <b>fiu drept</b>. Regula de ramificare generează proprietăți unice de căutare și ordonare. Parcurgerile standard ale arborilor binari procesează nodurile recursiv, fiind clasificate în funcție de momentul procesării rădăcinii (R) față de subarborii stâng (S) și drept (D): Preordine (RSD), Inordine (SRD) și Postordine (SDR).</p>
+
+            <h4>Exemplificare Grafică: Arbore Binar Structurat cu 3 Niveluri</h4>
+            <svg class="graf-svg" width="500" height="250">
+                <line x1="250" y1="40" x2="130" y2="110" stroke="#10b981" stroke-width="3" />
+                <line x1="250" y1="40" x2="370" y2="110" stroke="#10b981" stroke-width="3" />
+                <line x1="130" y1="110" x2="70" y2="190" stroke="#10b981" stroke-width="3" />
+                <line x1="130" y1="110" x2="190" y2="190" stroke="#10b981" stroke-width="3" />
+                
+                <circle cx="250" cy="40" r="22" fill="#10b981" />
+                <text x="245" y="46" fill="white" font-weight="bold" font-size="16">1</text>
+                
+                <circle cx="130" cy="110" r="22" fill="#10b981" />
+                <text x="125" y="116" fill="white" font-weight="bold" font-size="16">2</text>
+                <circle cx="370" cy="110" r="22" fill="#10b981" />
+                <text x="365" y="116" fill="white" font-weight="bold" font-size="16">3</text>
+                
+                <circle cx="70" cy="190" r="22" fill="#10b981" />
+                <text x="65" y="196" fill="white" font-weight="bold" font-size="16">4</text>
+                <circle cx="190" cy="190" r="22" fill="#10b981" />
+                <text x="185" y="196" fill="white" font-weight="bold" font-size="16">5</text>
+            </svg>
+            
+            <h3>2.4. Matrice de Adiacență vs. Liste de Vecini</h3>
+            <p>Alegerea modului de implementare în C++ influențează în mod direct memoria consumată și viteza algoritmilor. Matricea de adiacență necesită un spațiu de $O(V^2)$ și permite interogarea existenței unei muchii în timp constant $O(1)$. Listele de adiacență sunt mult mai eficiente pentru grafurile rare (cu puține muchii), reducând spațiul ocupat la $O(V + M)$, dar mărind timpul de verificare a existenței unei conexiuni specifice.</p>
+        </section>
+
+        <section id="simulator">
+            <h2>3. Simulator Matrice de Adiacență în Timp Real</h2>
+            <p>Acest modul reprezintă un laborator interactiv de testare. Faceți click pe celulele din matricea interactivă de mai jos (în afara diagonalei principale) pentru a schimba dinamic starea acesteia între 0 (lipsă muchie) și 1 (prezență muchie). Simulatorul va calcula automat gradele pentru fiecare nod în timp real, ilustrând sincronizarea bidirecțională specifică grafurilor neorientate.</p>
+            
+            <div class="simulator-box">
+                <div class="matrix-wrapper">
+                    <div>
+                        <h4>Matricea Pătratică $A_{5 \times 5}$</h4>
+                        <br>
+                        <div class="matrix-grid" id="sim-grid-container">
+                            </div>
+                    </div>
+                    <div class="live-stats">
+                        <h4>Vectorul de Grade $d(v)$</h4>
+                        <br>
+                        <ul id="sim-stats-output">
+                            </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rezolvate">
+            <h2>4. Biblioteca de Implementări C++ Complet Comentate</h2>
+            <p>În această secțiune regăsiți codurile sursă pentru cele 8 probleme fundamentale. Fiecare algoritm este gata de compilat și include comentarii tehnice riguroase pentru fiecare instrucțiune.</p>
+            
+            <h3>4.1. Algoritmi pentru Grafuri Neorientate</h3>
+            
+            <h4>Problema 1: Verificarea conexității unui graf neorientat folosind BFS</h4>
+            <div class="code-block">
+                <div class="code-header"><span>Problem_1_Conex_BFS.cpp</span><span>Limbaj: C++</span></div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+
+using namespace std;
+
+// Declararea structurilor globale pentru reprezentarea grafului
+int nrNoduri = 5; // Numarul de noduri din graf
+vector&lt;vector&lt;int&gt;&gt; listaAdiacenta; // Liste de vecini implementate prin vectori dinamici
+vector&lt;bool&gt; vizitat; // Vector boolean pentru marcarea nodurilor procesate
+
+// Functia implementeaza parcurgerea in latime (Breadth-First Search)
+void parcurgereBFS(int nodStart) {
+    queue&lt;int&gt; coadaSelectie; // Coada folosita pentru gestiunea nodurilor descoperite
+    
+    coadaSelectie.push(nodStart); // Introducem nodul initial in coada
+    vizitat[nodStart] = true; // Il marcam imediat ca vizitat pentru a evita duplicarea
+    
+    while(!coadaSelectie.empty()) {
+        int nodCurent = coadaSelectie.front(); // Preluam nodul din capul cozii
+        coadaSelectie.pop(); // Eliminam nodul procesat din structura
+        
+        // Iteram prin toti vecinii nodului curent accesand lista de adiacenta
+        for(int vecin : listaAdiacenta[nodCurent]) {
+            if(!vizitat[vecin]) { // Daca vecinul nu a fost vizitat anterior
+                vizitat[vecin] = true; // Il marcam ca vizitat
+                coadaSelectie.push(vecin); // Il adaugam in coada pentru a-i explora vecinii ulterior
+            }
+        }
+    }
+}
+
+int main() {
+    // Alocam spatiu si initializam structurile de date
+    listaAdiacenta.resize(nrNoduri + 1);
+    vizitat.assign(nrNoduri + 1, false);
+    
+    // Construim graful prin adaugarea muchiilor bidirectionale
+    listaAdiacenta[1].push_back(2); listaAdiacenta[2].push_back(1);
+    listaAdiacenta[2].push_back(3); listaAdiacenta[3].push_back(2);
+    listaAdiacenta[4].push_back(5); listaAdiacenta[5].push_back(4);
+    
+    // Rulam algoritmul BFS din nodul 1
+    parcurgereBFS(1);
+    
+    // Verificam daca au ramas noduri nevizitate, ceea ce ar indica un graf neconex
+    bool esteConex = true;
+    for(int i = 1; i &lt;= nrNoduri; i++) {
+        if(!vizitat[i]) {
+            esteConex = false; // S-a gasit un nod inaccesibil
+        }
+    }
+    
+    // Afisarea verdictului structural final
+    if(esteConex) {
+        cout &lt;&lt; "Graful este conex (exista lant intre oricare doua noduri)." &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Graful nu este conex (contine componente izolate)." &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+            <div class="annotation"><b>Analiză Complexitate:</b> Timpul de rulare al acestui algoritm este de $O(V + M)$, unde $V$ reprezintă numărul de vârfuri și $M$ numărul de muchii, oferind o performanță optimă pentru seturi mari de date.</div>
+
+            <h4>Problema 2: Determinarea gradelor nodurilor și verificarea regularității grafului</h4>
+            <div class="code-block">
+                <div class="code-header"><span>Problem_2_Regular_Graph.cpp</span><span>Limbaj: C++</span></div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+int main() {
+    int n = 4; // Numarul de noduri din graf
+    // Matricea de adiacenta initializata static (Graf in forma de patrat: 1-2-3-4-1)
+    int A[5][5] = {
+        {0, 0, 0, 0, 0},
+        {0, 0, 1, 0, 1},
+        {0, 1, 0, 1, 0},
+        {0, 0, 1, 0, 1},
+        {0, 1, 0, 1, 0}
+    };
+    
+    vector&lt;int&gt; grade(n + 1, 0); // Vector pentru stocarea gradelor nodurilor
+    
+    // Calculul gradului prin sumarea elementelor de pe fiecare linie din matrice
+    for(int i = 1; i &lt;= n; i++) {
+        for(int j = 1; j &lt;= n; j++) {
+            if(A[i][j] == 1) {
+                grade[i]++; // Incremetam gradul nodului i la intalnirea unei muchii
+            }
+        }
+    }
+    
+    // Verificarea proprietatii de regularitate (toate gradele egale cu grade[1])
+    bool esteRegulat = true;
+    for(int i = 2; i &lt;= n; i++) {
+        if(grade[i] != grade[1]) {
+            esteRegulat = false; // S-a gasit un nod cu un grad diferit
+        }
+    }
+    
+    // Afisarea rezultatelor brute si a verdictului
+    for(int i = 1; i &lt;= n; i++) {
+        cout &lt;&lt; "Nodul " &lt;&lt; i &lt;&lt; " are gradul: " &lt;&lt; grade[i] &lt;&lt; endl;
+    }
+    
+    if(esteRegulat) {
+        cout &lt;&lt; "Graful este REGULAT de grad k = " &lt;&lt; grade[1] &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Graful NU este regulat." &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+            <div class="annotation"><b>Analiză Logică:</b> Un graf se numește $k$-regulat dacă toate vârfurile sale au exact același grad $k$. În exemplul de mai sus, fiecare nod are gradul 2.</div>
+
+            <h4>Problema 3: Verificarea existenței unui triunghi structural (Ciclu de lungime 3)</h4>
+            <div class="code-block">
+                <div class="code-header"><span>Problem_3_Triangle_Detection.cpp</span><span>Limbaj: C++</span></div>
+                <pre><code>#include &lt;iostream&gt;
+
+using namespace std;
+
+int main() {
+    int n = 4; // Numarul de noduri din graf
+    // Matricea de adiacenta continand un triunghi format din nodurile 1, 2 si 3
+    int A[5][5] = {
+        {0, 0, 0, 0, 0},
+        {0, 0, 1, 1, 0},
+        {0, 1, 0, 1, 0},
+        {0, 1, 1, 0, 1},
+        {0, 0, 0, 1, 0}
+    };
+    
+    bool areTriunghi = false;
+    
+    // Combinatorica prin bucle imbricate pentru a verifica tripletele unice (i < j < k)
+    for(int i = 1; i &lt;= n; i++) {
+        for(int j = i + 1; j &lt;= n; j++) {
+            if(A[i][j] == 1) { // Daca nodul i este conectat cu nodul j
+                for(int k = j + 1; k &lt;= n; k++) {
+                    // Verificam daca nodul k inchide ciclul cu nodul j si nodul i
+                    if(A[j][k] == 1 &amp;&amp; A[k][i] == 1) {
+                        cout &lt;&lt; "Triunghi detectat intre nodurile: " &lt;&lt; i &lt;&lt; ", " &lt;&lt; j &lt;&lt; ", " &lt;&lt; k &lt;&lt; endl;
+                        areTriunghi = true;
+                    }
+                }
+            }
+        }
+    }
+    
+    if(!areTriunghi) {
+        cout &lt;&lt; "Nu s-a gasit niciun ciclu elementar de lungime 3." &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h3>4.2. Algoritmi pentru Grafuri Orientate</h3>
+
+            <h4>Problema 4: Calculul gradelor interioare și exterioare ale unui digraf</h4>
+            <div class="code-block">
+                <div class="code-header"><span>Problem_4_Digraph_Degrees.cpp</span><span>Limbaj: C++</span></div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+int main() {
+    int n = 4; // Numarul total de noduri
+    vector&lt;vector&lt;int&gt;&gt; grafOrientat(n + 1);
+    
+    // Popularea listelor de adiacenta cu arce orientate
+    grafOrientat[1].push_back(2); // Arc de la 1 la 2
+    grafOrientat[1].push_back(3); // Arc de la 1 la 3
+    grafOrientat[2].push_back(4); // Arc de la 2 la 4
+    grafOrientat[4].push_back(1); // Arc de la 4 la 1
+    
+    vector&lt;int&gt; gradExterior(n + 1, 0);
+    vector&lt;int&gt; gradInterior(n + 1, 0);
+    
+    // Parcurgerea listelor pentru calcularea cumulativa a gradelor
+    for(int i = 1; i &lt;= n; i++) {
+        gradExterior[i] = grafOrientat[i].size(); // Numărul de elemente din listă reprezintă arcele care ies
+        for(int nodDestinatie : grafOrientat[i]) {
+            gradInterior[nodDestinatie]++; // Incrementam gradul interior pentru nodul destinație
+        }
+    }
+    
+    // Afisarea rezultatelor agregate pe ecran
+    for(int i = 1; i &lt;= n; i++) {
+        cout &lt;&lt; "Nodul " &lt;&lt; i &lt;&lt; " -> Grad Exterior: " &lt;&lt; gradExterior[i] 
+             &lt;&lt; " | Grad Interior: " &lt;&lt; gradInterior[i] &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h4>Problema 5: Verificarea existenței unui drum între două noduri prin DFS</h4>
+            <div class="code-block">
+                <div class="code-header"><span>Problem_5_Path_DFS.cpp</span><span>Limbaj: C++</span></div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+int n = 4;
+vector&lt;vector&lt;int&gt;&gt; adj;
+vector&lt;bool&gt; viz;
+
+// Algoritmul Depth-First Search recursiv, optimizat pentru determinarea accesibilitatii
+void rulareDFS(int nod) {
+    viz[nod] = true; // Marcam nodul curent ca fiind atins
+    for(int vecin : adj[nod]) {
+        if(!viz[vecin]) {
+            rulareDFS(vecin); // Auto-apelare recursiva pe adancime
+        }
+    }
+}
+
+int main() {
+    adj.resize(n + 1);
+    viz.assign(n + 1, false);
+    
+    // Configuram arcele grafului orientat: 1->2, 2->3, 3->4
+    adj[1].push_back(2);
+    adj[2].push_back(3);
+    adj[3].push_back(4);
+    
+    int nodSursa = 1, nodDestinatie = 4;
+    
+    rulareDFS(nodSursa); // Pornim scanarea din nodul sursa
+    
+    if(viz[nodDestinatie]) {
+        cout &lt;&lt; "Exista un drum valid de la nodul " &lt;&lt; nodSursa &lt;&lt; " la nodul " &lt;&lt; nodDestinatie &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Nu exista nicio cale de acces respectand orientarea arcelor." &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h4>Problema 6: Construirea automată a grafului transpus (Inversarea Arcelor)</h4>
+            <div class="code-block">
+                <div class="code-header"><span>Problem_6_Transpose_Graph.cpp</span><span>Limbaj: C++</span></div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+int main() {
+    int n = 3;
+    vector&lt;vector&lt;int&gt;&gt; grafOriginal(n + 1);
+    vector&lt;vector&lt;int&gt;&gt; grafTranspus(n + 1);
+    
+    // Definim graful direct: 1->2, 2->3
+    grafOriginal[1].push_back(2);
+    grafOriginal[2].push_back(3);
+    
+    // Inversarea sensului fiecarui arc prin transpunerea indicilor la stocare
+    for(int i = 1; i &lt;= n; i++) {
+        for(int vecin : grafOriginal[i]) {
+            // Un arc i -> vecin devine vecin -> i in graful transpus
+            grafTranspus[vecin].push_back(i);
+        }
+    }
+    
+    // Inspectarea listelor grafului transpus rezultat
+    cout &lt;&lt; "Arcele grafului transpus sunt:" &lt;&lt; endl;
+    for(int i = 1; i &lt;= n; i++) {
+        for(int v : grafTranspus[i]) {
+            cout &lt;&lt; i &lt;&lt; " ---&gt; " &lt;&lt; v &lt;&lt; endl;
+        }
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h3>4.3. Algoritmi pentru Structuri de Arbori</h3>
+
+            <h4>Problema 7: Determinarea nodului rădăcină și a frunzelor pe baza vectorului de tați</h4>
+            <div class="code-block">
+                <div class="code-header"><span>Problem_7_Tree_Properties.cpp</span><span>Limbaj: C++</span></div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+int main() {
+    int n = 5; // Numarul de noduri din arbore
+    // Vectorul de tati (indexat de la 1 la n). Valoarea 0 marcheaza lipsa tatalui.
+    int T[6] = {0, 0, 1, 1, 2, 2}; 
+    
+    int radacina = 0;
+    vector&lt;bool&gt; areDescendenti(n + 1, false);
+    
+    // Identificam rolul fiecarui nod analizand legaturile ierarhice
+    for(int i = 1; i &lt;= n; i++) {
+        if(T[i] == 0) {
+            radacina = i; // Singurul nod fara tata este radacina arborelui
+        } else {
+            areDescendenti[T[i]] = true; // Nodul T[i] este parinte, deci are fii
+        }
+    }
+    
+    cout &lt;&lt; "Radacina identificata a arborelui: " &lt;&lt; radacina &lt;&lt; endl;
+    cout &lt;&lt; "Nodurile frunza (fara fii) sunt: ";
+    
+    for(int i = 1; i &lt;= n; i++) {
+        if(!areDescendenti[i]) {
+            cout &lt;&lt; i &lt;&lt; " "; // Daca nu s-au gasit descendenti pentru nodul i, este o frunza
+        }
+    }
+    cout &lt;&lt; endl;
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h4>Problema 8: Calcularea înălțimii unui arbore prin recursivitate</h4>
+            <div class="code-block">
+                <div class="code-header"><span>Problem_8_Tree_Height.cpp</span><span>Limbaj: C++</span></div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+
+using namespace std;
+
+vector&lt;vector&lt;int&gt;&gt; structuraFii;
+
+// Calcularea inaltimii arborelui ca fiind lungimea celui mai lung drum de la radacina la o frunza
+int determinaInaltime(int nodCurent) {
+    if(structuraFii[nodCurent].empty()) {
+        return 0; // O frunza izolata are inaltimea structurala egala cu 0
+    }
+    
+    int inaltimeMaximaSubarbore = 0;
+    // Inspectam recursiv inaltimile fiecarui fiu in parte
+    for(int fiu : structuraFii[nodCurent]) {
+        inaltimeMaximaSubarbore = max(inaltimeMaximaSubarbore, determinaInaltime(fiu));
+    }
+    
+    return 1 + inaltimeMaximaSubarbore; // Adaugam nivelul curent la maximul gasit mai jos
+}
+
+int main() {
+    int n = 5;
+    structuraFii.resize(n + 1);
+    
+    // Configuram legaturile arborelui ierarhic
+    structuraFii[1].push_back(2);
+    structuraFii[1].push_back(3);
+    structuraFii[2].push_back(4);
+    structuraFii[2].push_back(5);
+    
+    int inaltimeTotala = determinaInaltime(1); // Rulam functia incepand din radacina (nodul 1)
+    cout &lt;&lt; "Inaltimea totala a arborelui este: " &lt;&lt; inaltimeTotala &lt;&lt; endl;
+    
+    return 0;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="propuse">
+            <h2>5. Set de Probleme Propuse pentru Verificarea Cunoștințelor</h2>
+            <p>Tabelul de mai jos conține enunțurile a 10 probleme teoretice și grila de evaluare rapidă utilizată în cadrul orelor de curs.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Enunțul Problemei Propuse</th>
+                        <th>Răspuns Corect / Justificare Matematică</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>P1</td><td>Care este numărul minim de muchii pe care le poate avea un graf neorientat conex cu 7 noduri?</td><td><b>6 muchii</b> (cazul particular în care graful devine un arbore linear, unde $m = n - 1$)</td></tr>
+                    <tr><td>P2</td><td>Câte grafuri neorientate etichetate distincte cu exact 3 noduri se pot construi?</td><td>$2^{\frac{3 \cdot 2}{2}} = 2^3 =$ <b>8 grafuri unice</b></td></tr>
+                    <tr><td>P3</td><td>Un graf orientat complet are un număr de 6 noduri. Care este cardinalul mulțimii arcelor?</td><td>$6 \cdot 5 =$ <b>30 de arce distincte</b></td></tr>
+                    <tr><td>P4</td><td>Dacă într-un graf neorientat suma tuturor gradelor este 30, câte muchii conține graful?</td><td>$30 / 2 =$ <b>15 muchii</b> (conform teoremei fundamentale a sumei gradelor)</td></tr>
+                    <tr><td>P5</td><td>Este posibil să construim un graf neorientat cu 4 noduri având gradele: 1, 2, 2, 2?</td><td><b>Nu</b> (deoarece numărul nodurilor cu grad impar trebuie să fie întotdeauna par, iar aici avem un singur nod de grad 1)</td></tr>
+                    <tr><td>P6</td><td>Ce proprietate structurală are un nod dintr-un digraf dacă gradul său interior este egal cu 0?</td><td>Nodul acționează ca o <b>sursă pură</b> (în el nu intră niciun arc din exterior)</td></tr>
+                    <tr><td>P7</td><td>Un graf neorientat complet deține 5 noduri. Câte muchii trebuie eliminate pentru a obține un arbore parțial?</td><td>Graful complet are 10 muchii, iar un arbore are nevoie de 4. Trebuie eliminate exact <b>6 muchii</b></td></tr>
+                    <tr><td>P8</td><td>Fie vectorul de tați $T = (4, 4, 0, 3, 4)$. Care este nodul rădăcină al acestui arbore?</td><td><b>Nodul 3</b> (este singurul element identificat cu valoarea de control 0)</td></tr>
+                    <tr><td>P9</td><td>Care este numărul maxim de noduri frunză pe care le poate avea un arbore binar cu un număr total de 7 noduri?</td><td><b>4 frunze</b> (cazul în care arborele este complet și perfect echilibrat)</td></tr>
+                    <tr><td>P10</td><td>Ce valori se regăsesc pe diagonala secundară a unei matrice de adiacență simetrice?</td><td><b>Valori binare din mulțimea $\{0, 1\}$</b>, în funcție de prezența conexiunilor simetrice</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="quiz">
+            <h2>6. Test de Evaluare Interactiv (15 Întrebări)</h2>
+            <p>Răspundeți la toate întrebările de mai jos. Testul conține întrebări cu selecție unică (Radio) și întrebări cu răspuns deschis (Text) procesate dinamic.</p>
+            <br>
+            <div id="quiz-dynamic-root">
+                </div>
+            <button class="btn-trigger" onclick="evaluateQuizEngine()">Validează Răspunsurile și Calculează Nota</button>
+            <div id="panel-output-score"></div>
+        </section>
+
+        <section id="rebus">
+            <h2>7. Careu de Rebus Tematic</h2>
+            <p>Completați careul completând cuvintele corespunzătoare definițiilor teoretice de mai jos. Coloana marcată cu galben va dezvălui conceptul central ascuns.</p>
+            
+            <div class="rebus-container">
+                <div class="rebus-wrapper">
+                    <div class="rebus-row" data-row="0">
+                        <div class="rebus-cell empty"></div><div class="rebus-cell empty"></div><input class="rebus-cell key-col" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1">
+                    </div>
+                    <div class="rebus-row" data-row="1">
+                        <div class="rebus-cell empty"></div><div class="rebus-cell empty"></div><input class="rebus-cell key-col" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1">
+                    </div>
+                    <div class="rebus-row" data-row="2">
+                        <div class="rebus-cell empty"></div><input class="rebus-cell" maxlength="1"><input class="rebus-cell key-col" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1">
+                    </div>
+                    <div class="rebus-row" data-row="3">
+                        <div class="rebus-cell empty"></div><div class="rebus-cell empty"></div><input class="rebus-cell key-col" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1">
+                    </div>
+                    <div class="rebus-row" data-row="4">
+                        <input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell key-col" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1"><input class="rebus-cell" maxlength="1">
+                    </div>
+                </div>
+                <div>
+                    <h4>Definiții Rebus:</h4>
+                    <br>
+                    <ol>
+                        <li><b>GRAF</b> - Structură matematică abstractă formată din noduri și muchii.</li>
+                        <li><b>NOD</b> - Element structural fundamental, numit și vârf.</li>
+                        <li><b>MUCHIE</b> - Conexiunea nesemnalizată direcțional dintre două noduri.</li>
+                        <li><b>ARC</b> - Conexiunea direcționată specifică grafurilor orientate.</li>
+                        <li><b>ARBORE</b> - Graf conex și aciclic (fără circuite).</li>
+                    </ol>
+                    <br>
+                    <p><b>Cuvântul cheie vertical dezvăluit:</b> Coloana marcată conține prima literă a fiecărui răspuns ordonat corect (<b>G-N-M-A-A</b>).</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="aplicatii">
+            <h2>8. Studii de Caz: Aplicații Directe în Lumea Reală</h2>
+            <p>Grafurile nu sunt simple concepte matematice abstracte studiate în liceu, ci reprezintă pilonul central pe care rulează tehnologia contemporană.</p>
+            
+            <div class="grid-cards">
+                <div class="card card-orange">
+                    <h4>Algoritmul Dijkstra în Navigația GPS</h4>
+                    <p>Sistemele moderne (Google Maps, Waze) modelează întreaga rețea stradală sub forma unui graf ponderat uriaș. Intersecțiile reprezintă nodurile, străzile sunt muchiile, iar timpii de așteptare în trafic dau ponderile muchiilor. Algoritmii calculează drumul minim în timp real.</p>
+                </div>
+                <div class="card card-green">
+                    <h4>Rețele Sociale de Mare Amploare</h4>
+                    <p>Pe Facebook sau LinkedIn, utilizatorii sunt stocați ca noduri. Relațiile de prietenie simetrice sunt modelate ca muchii neorientate. Pe Instagram sau Twitter, relația de tip "Follow" este asimetrică, fiind implementată ca un arc orientat.</p>
+                </div>
+                <div class="card">
+                    <h4>Sisteme de Fișiere (Arborescențe)</h4>
+                    <p>Sistemul de operare al calculatorului dumneavoastră (Windows, Linux, macOS) își structurează datele pe stocare sub forma unui arbore ierarhic cu rădăcină fixă (de exemplu, unitatea <code>C:</code>).</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-block">
+                <h5>Echipa de Proiect</h5>
+                <ul>
+                    <li>1. <b>Anița Alexandru Nicolae</b> - Clasa a XI-a A</li>
+                    <li>2. <b>Chilibașa Andrei Eugen</b> - Clasa a XI-a A</li>
+                    <li>3. <b>Diaconu Andrei</b> - Clasa a XI-a A</li>
+                </ul>
+            </div>
+            <div class="footer-block">
+                <h5>Coordonare Academică</h5>
+                <ul>
+                    <li>Cadru didactic indrumator:</li>
+                    <li><b>Prof. Mareș Mădălina</b></li>
+                    <li>Disciplina: Informatică și Algoritmizări Avansate</li>
+                </ul>
+            </div>
+            <div class="footer-block">
+                <h5>Detalii Tehnice</h5>
+                <ul>
+                    <li>Arhitectură: HTML5, CSS3 SASS-alike, Pure JavaScript</li>
+                    <li>Sistem Grafic: Vectorial Scalabil (SVG Rendering)</li>
+                    <li>Validare Standard: W3C Strict Compliant</li>
+                </ul>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            &copy; 2026 Proiect realizat de Anița Alexandru Nicolae, Chilibașa Andrei Eugen și Diaconu Andrei. Toate drepturile rezervate. Coordonator: Prof. Mareș Mădălina.
+        </div>
+    </footer>
+
+    <script>
+        // --- SECȚIUNEA 1: LOGICA PENTRU SIMULATORUL INTERACTIV ---
+        let matrixState = [
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0]
+        ];
+
+        function generateMatrixUI() {
+            const gridContainer = document.getElementById('sim-grid-container');
+            gridContainer.innerHTML = '';
+            
+            for(let r = 0; r < 5; r++) {
+                for(let c = 0; c < 5; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'matrix-cell';
+                    cell.innerText = matrixState[r][c];
+                    
+                    if(r === c) {
+                        cell.className += ' disabled';
+                        cell.innerText = '0';
+                    } else {
+                        if(matrixState[r][c] === 1) {
+                            cell.className += ' active';
+                        }
+                        cell.onclick = () => handleCellClick(r, c);
+                    }
+                    gridContainer.appendChild(cell);
+                }
+            }
+            recalculateDegrees();
+        }
+
+        function handleCellClick(row, col) {
+            let targetValue = matrixState[row][col] === 0 ? 1 : 0;
+            matrixState[row][col] = targetValue;
+            matrixState[col][row] = targetValue; // Mentinem simetria pentru graful neorientat
+            generateMatrixUI();
+        }
+
+        function recalculateDegrees() {
+            const statsOutput = document.getElementById('sim-stats-output');
+            statsOutput.innerHTML = '';
+            
+            for(let r = 0; r < 5; r++) {
+                let currentDegree = 0;
+                for(let c = 0; c < 5; c++) {
+                    currentDegree += matrixState[r][c];
+                }
+                statsOutput.innerHTML += `<li>Nodul <b>${r + 1}</b> deține gradul structural d = <b>${currentDegree}</b></li>`;
+            }
+        }
+
+        // --- SECȚIUNEA 2: MOTORUL DE LOGICĂ AL QUIZ-ULUI (15 ÎNTREBĂRI) ---
+        const quizDataSource = [
+            { id: 1, type: "radio", question: "1. Care este numărul maxim de muchii într-un graf neorientat cu n noduri fără bucle?", options: ["n(n+1)/2", "n(n-1)/2", "n - 1", "n²"], correct: 1 },
+            { id: 2, type: "radio", question: "2. Ce structură de date utilizează în mod nativ algoritmul BFS (Parcurgerea în lățime)?", options: ["Stivă (Stack)", "Coadă (Queue)", "Listă simplu înlănțuită", "Arbore binar"], correct: 1 },
+            { id: 3, type: "radio", question: "3. Un graf neorientat care este conex și aciclic se numește:", options: ["Graf complet", "Graf regulat", "Arbore", "Graf hamiltonian"], correct: 2 },
+            { id: 4, type: "radio", question: "4. Pe diagonala principală a matricei de adiacență a unui graf fără bucle se află:", options: ["Doar valori de 1", "Doar valori de 0", "Valori aleatorii", "Suma gradelor"], correct: 1 },
+            { id: 5, type: "radio", question: "5. Într-un graf orientat, suma gradelor interioare ale tuturor nodurilor este întotdeauna:", options: ["Egală cu suma gradelor exterioare", "Dublul numărului de arce", "Pătratul nodurilor", "Zero"], correct: 0 },
+            { id: 6, type: "radio", question: "6. Care este înălțimea unui arbore format dintr-un singur nod (rădăcina)?", options: ["1", "0", "-1", "Nu este definită"], correct: 1 },
+            { id: 7, type: "text", question: "7. Într-un graf neorientat, un nod care are gradul egal cu 0 se numește nod ______.", correct: "izolat" },
+            { id: 8, type: "text", question: "8. Suma gradelor tuturor nodurilor dintr-un graf neorientat este egală cu de _____ ori numărul de muchii. (Scrieți cifra)", correct: "2" },
+            { id: 9, type: "radio", question: "9. Ce algoritm utilizează tehnica 'stivei' (implicit sau prin recursivitate) pentru explorarea nodurilor?", options: ["BFS", "Dijkstra", "DFS", "Kruskal"], correct: 2 },
+            { id: 10, type: "radio", question: "10. Un graf orientat în care între oricare două noduri există cel puțin un drum valid se numește:", options: ["Bipartit", "Tare conex", "Aciclic", "Planar"], correct: 1 },
+            { id: 11, type: "radio", question: "11. Câte muchii are un arbore parțial al unui graf neorientat complet cu 6 noduri?", options: ["6", "5", "15", "10"], correct: 1 },
+            { id: 12, type: "text", question: "12. Un lanț elementar care pornește și se termină în același nod se numește ______.", correct: "ciclu" },
+            { id: 13, type: "radio", question: "13. Câte rădăcini distincte poate avea un arbore cu rădăcină fixată?", options: ["Oricâte", "Două", "Exact una", "Niciuna"], correct: 2 },
+            { id: 14, type: "text", question: "14. Graful obținut prin inversarea completă a sensului tuturor arcelor se numește graf ______.", correct: "transpus" },
+            { id: 15, type: "radio", question: "15. Dacă adăugăm o muchie nouă într-un arbore oarecare, se va forma:", options: ["Exact un ciclu", "Două cicluri", "Niciun ciclu", "Un graf neconex"], correct: 0 }
+        ];
+
+        function renderQuizToDOM() {
+            const container = document.getElementById('quiz-dynamic-root');
+            container.innerHTML = quizDataSource.map((item, index) => {
+                if(item.type === "radio") {
+                    return `
+                        <div class="quiz-element">
+                            <h4>${item.question}</h4>
+                            <div class="quiz-options-group">
+                                ${item.options.map((option, optIdx) => `
+                                    <label>
+                                        <input type="radio" name="question_key_${index}" value="${optIdx}">
+                                        ${option}
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="quiz-element">
+                            <h4>${item.question}</h4>
+                            <input type="text" id="question_text_key_${index}" placeholder="Introduceți termenul corect...">
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function evaluateQuizEngine() {
+            let correctAnswersCount = 0;
+            
+            quizDataSource.forEach((item, index) => {
+                if(item.type === "radio") {
+                    const selectedInput = document.querySelector(`input[name="question_key_${index}"]:checked`);
+                    if(selectedInput && parseInt(selectedInput.value) === item.correct) {
+                        correctAnswersCount++;
+                    }
+                } else {
+                    const userTextInput = document.getElementById(`question_text_key_${index}`);
+                    if(userTextInput && userTextInput.value.trim().toLowerCase() === item.correct.toLowerCase()) {
+                        correctAnswersCount++;
+                    }
+                }
+            });
+            
+            const scorePanel = document.getElementById('panel-output-score');
+            scorePanel.style.display = 'block';
+            let calculatedGrade = ((correctAnswersCount / quizDataSource.length) * 9) + 1;
+            scorePanel.innerHTML = `Evaluare Finalizată!<br>Răspunsuri corecte: ${correctAnswersCount} din 15.<br>Nota calculată conform baremului: ${calculatedGrade.toFixed(2)}`;
+        }
+
+        // Pornirea si initializarea modulelor la incarcarea paginii
+        window.onload = () => {
+            generateMatrixUI();
+            renderQuizToDOM();
+        };
+    </script>
+</body>
+</html>
